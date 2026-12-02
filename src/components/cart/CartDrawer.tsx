@@ -196,9 +196,16 @@ export default function CartDrawer() {
                         </button>
                       </div>
 
-                      <p className="text-sm font-semibold">
-                        {fcfa(l.price * l.quantity)}
-                      </p>
+                      <div className="text-right">
+                        <p className="text-sm font-semibold">
+                          {fcfa(l.price * l.quantity)}
+                        </p>
+                        {l.originalPrice && l.originalPrice > l.price && (
+                          <p className="text-xs text-text-muted line-through">
+                            {fcfa(l.originalPrice * l.quantity)}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
 

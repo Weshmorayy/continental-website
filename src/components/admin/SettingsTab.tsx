@@ -12,7 +12,6 @@ import { Check, Save } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import type { SiteSettings } from '@/lib/admin-types'
 import { deepEqual } from '@/lib/deepEqual'
-import { resolvePromoConfig, isPromoActive } from '@/lib/promo'
 import { Card, Button, Field, TextInput, TextArea, Toggle } from '@/components/admin/ui'
 
 type Notify = (t: { message: string; tone: 'ok' | 'error' }) => void
@@ -73,84 +72,14 @@ export default function SettingsTab({ notify }: { notify: Notify }) {
   const set = <K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) =>
     setDraft((d) => ({ ...d, [key]: value }))
 
-  const setJson = (key: keyof SiteSettings, field: string, value: string | boolean | number) =>
+  const setJson = (key: keyof SiteSettings, field: string, value: string | boolean) =>
     setDraft((d) => ({
       ...d,
       [key]: { ...((d[key] as Record<string, unknown>) ?? {}), [field]: value },
     }))
 
-  const promoDraft = resolvePromoConfig(draft.promo)
-  const promoCurrentlyActive = isPromoActive(new Date(), promoDraft)
-
-  const setPromoField = (field: string, value: string | boolean | number) =>
-    setDraft((d) => ({
-      ...d,
-      promo: { ...resolvePromoConfig(d.promo), [field]: value },
-    }))
-
   return (
     <div className="space-y-4">
-      {/* ── offre promotionnelle auto-expirante ── */}
-      <Block
-        title="Offre promotionnelle (auto-expirante)"
-        description="Active une remise globale sur tout le catalogue, un ruban en haut du site et les bannières entre deux dates."
-        dirty={!deepEqual(draft.promo ?? {}, settings.promo ?? {})}
-        saving={saving === 'promo'}
-        onSave={() => commit('promo', 'Offre promotionnelle enregistrée.')}
-      >
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-bg-secondary p-4">
-            <Toggle
-              checked={promoDraft.enabled}
-              onChange={(next) => setPromoField('enabled', next)}
-              label="Activer la campagne promotionnelle"
-            />
-            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              promoCurrentlyActive ? 'bg-text-primary text-white' : 'bg-white text-text-muted border border-border'
-            }`}>
-              {promoCurrentlyActive ? 'Active en ce moment' : promoDraft.enabled ? 'Hors période' : 'Désactivée'}
-            </span>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Nom de la campagne" hint="Ex. : Offre de décembre">
-              <TextInput
-                value={promoDraft.label}
-                onChange={(e) => setPromoField('label', e.target.value)}
-              />
-            </Field>
-            <Field label="Remise (%)" hint="Ex. : 15 pour -15 %">
-              <TextInput
-                type="number"
-                min={0}
-                max={90}
-                value={String(promoDraft.discountPercent)}
-                onChange={(e) => setPromoField('discountPercent', Math.max(0, Math.min(90, Number(e.target.value) || 0)))}
-              />
-            </Field>
-            <Field label="Début (date et heure UTC)" hint="Format ISO, ex. : 2026-12-02T00:00:00Z">
-              <TextInput
-                value={promoDraft.startsAt}
-                onChange={(e) => setPromoField('startsAt', e.target.value)}
-              />
-            </Field>
-            <Field label="Fin / expiration automatique (UTC)" hint="Format ISO, ex. : 2026-12-15T23:59:59Z">
-              <TextInput
-                value={promoDraft.endsAt}
-                onChange={(e) => setPromoField('endsAt', e.target.value)}
-              />
-            </Field>
-            <Field label="Texte du ruban en haut du site" className="sm:col-span-2">
-              <TextInput
-                value={promoDraft.ribbonText ?? ''}
-                onChange={(e) => setPromoField('ribbonText', e.target.value)}
-                placeholder="Offre de décembre : -15 % sur tout le catalogue du 2 au 15 décembre"
-              />
-            </Field>
-          </div>
-        </div>
-      </Block>
-
       {/* ── contact ── */}
       <Block
         title="Coordonnées"

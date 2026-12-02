@@ -1,9 +1,8 @@
 /**
- * Offre promotionnelle auto-expirante.
+ * Offre promotionnelle auto-expirante, ruban et bannières.
  *
  * Par défaut : -15 % sur tout le catalogue, du 2 au 15 décembre 2026 (UTC+0, heure de Dakar).
- * Configurable depuis /admin (site_settings.promo) pour activer, modifier ou planifier
- * de futures campagnes sans toucher au code.
+ * Configurable depuis /admin -> Promotions (site_settings.promo).
  */
 
 export interface PromoConfig {
@@ -12,7 +11,14 @@ export interface PromoConfig {
   discountPercent: number
   startsAt: string
   endsAt: string
-  ribbonText?: string
+  showRibbon: boolean
+  ribbonText: string
+  showBanners: boolean
+  linkBannersToCampaign: boolean
+  bannerDesktopHome: string
+  bannerMobileHome: string
+  bannerDesktopCatalog: string
+  bannerMobileCatalog: string
 }
 
 export const DEFAULT_PROMO_CONFIG: PromoConfig = {
@@ -21,7 +27,14 @@ export const DEFAULT_PROMO_CONFIG: PromoConfig = {
   discountPercent: 15,
   startsAt: '2026-12-02T00:00:00Z',
   endsAt: '2026-12-15T23:59:59Z',
+  showRibbon: true,
   ribbonText: 'Offre de décembre : -15 % sur tout le catalogue du 2 au 15 décembre',
+  showBanners: true,
+  linkBannersToCampaign: true,
+  bannerDesktopHome: '/images/promos/decembre-15-desktop.png',
+  bannerMobileHome: '/images/promos/decembre-15-mobile.png',
+  bannerDesktopCatalog: '/images/promos/decembre-15-editorial-desktop.png',
+  bannerMobileCatalog: '/images/promos/decembre-15-editorial-mobile.png',
 }
 
 export const PROMO_DISCOUNT_RATE = 0.15
@@ -33,13 +46,22 @@ export function resolvePromoConfig(raw?: Partial<PromoConfig> | Record<string, u
   }
   const r = raw as Record<string, unknown>
   const discount = Number(r.discountPercent)
+  const strOr = (v: unknown, fb: string) => (typeof v === 'string' && v.trim() ? v.trim() : fb)
+  const boolOr = (v: unknown, fb: boolean) => (typeof v === 'boolean' ? v : fb)
   return {
-    enabled: typeof r.enabled === 'boolean' ? r.enabled : DEFAULT_PROMO_CONFIG.enabled,
-    label: typeof r.label === 'string' && r.label.trim() ? r.label.trim() : DEFAULT_PROMO_CONFIG.label,
+    enabled: boolOr(r.enabled, DEFAULT_PROMO_CONFIG.enabled),
+    label: strOr(r.label, DEFAULT_PROMO_CONFIG.label),
     discountPercent: Number.isFinite(discount) && discount >= 0 && discount <= 90 ? discount : DEFAULT_PROMO_CONFIG.discountPercent,
-    startsAt: typeof r.startsAt === 'string' && r.startsAt.trim() ? r.startsAt.trim() : DEFAULT_PROMO_CONFIG.startsAt,
-    endsAt: typeof r.endsAt === 'string' && r.endsAt.trim() ? r.endsAt.trim() : DEFAULT_PROMO_CONFIG.endsAt,
-    ribbonText: typeof r.ribbonText === 'string' && r.ribbonText.trim() ? r.ribbonText.trim() : undefined,
+    startsAt: strOr(r.startsAt, DEFAULT_PROMO_CONFIG.startsAt),
+    endsAt: strOr(r.endsAt, DEFAULT_PROMO_CONFIG.endsAt),
+    showRibbon: boolOr(r.showRibbon, DEFAULT_PROMO_CONFIG.showRibbon),
+    ribbonText: strOr(r.ribbonText, DEFAULT_PROMO_CONFIG.ribbonText),
+    showBanners: boolOr(r.showBanners, DEFAULT_PROMO_CONFIG.showBanners),
+    linkBannersToCampaign: boolOr(r.linkBannersToCampaign, DEFAULT_PROMO_CONFIG.linkBannersToCampaign),
+    bannerDesktopHome: strOr(r.bannerDesktopHome, DEFAULT_PROMO_CONFIG.bannerDesktopHome),
+    bannerMobileHome: strOr(r.bannerMobileHome, DEFAULT_PROMO_CONFIG.bannerMobileHome),
+    bannerDesktopCatalog: strOr(r.bannerDesktopCatalog, DEFAULT_PROMO_CONFIG.bannerDesktopCatalog),
+    bannerMobileCatalog: strOr(r.bannerMobileCatalog, DEFAULT_PROMO_CONFIG.bannerMobileCatalog),
   }
 }
 
@@ -88,15 +110,29 @@ export function getPromoCountdownLabel(
   return `Encore ${daysLeft} jours`
 }
 
-/** Évite d'afficher deux fois « -15 % » si le produit porte déjà une pastille promo. */
+/** Évite d'afficher deux fois « -15 % » si le produit porte déjà une pastille manuelle (ex: "- 15%", "-15 %"). */
 export function isDuplicatePromoBadge(badge: string | null | undefined, discountPercent = 15): boolean {
   if (!badge) return false
-  const normalized = badge.trim().toLowerCase()
-  if (!normalized) return false
+  const compact = badge.replace(/\s+/g, '').toLowerCase()
+  if (!compact) return false
   return (
-    normalized.includes(`${discountPercent}%`) ||
-    normalized.includes(`${discountPercent} %`) ||
-    normalized === 'promo' ||
-    normalized === 'promotion'
+    compact.includes(`${discountPercent}%`) ||
+    compact === 'promo' ||
+    compact === 'promotion'
   )
+}
+
+/** Convertit une date ISO en valeur pour `<input type="datetime-local">` (heure locale). */
+export function isoToLocalInput(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+/** Convertit la valeur d'un `<input type="datetime-local">` en chaîne ISO UTC. */
+export function localInputToIso(localVal: string, fallback: string): string {
+  if (!localVal) return fallback
+  const d = new Date(localVal)
+  return Number.isNaN(d.getTime()) ? fallback : d.toISOString()
 }

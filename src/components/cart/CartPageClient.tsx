@@ -23,6 +23,7 @@ import { Plus, Minus, Trash2, ArrowRight, MessageCircle, Loader2, AlertTriangle 
 import { useCart, type CartLine } from '@/context/CartContext'
 import { useStore } from '@/context/StoreContext'
 import { buildWhatsAppUrl, buildOrderRecap } from '@/lib/whatsapp'
+import { usePromo } from '@/lib/usePromo'
 
 const fcfa = (n: number) =>
   `${new Intl.NumberFormat('fr-FR').format(Math.round(n)).replace(/ /g, ' ')} FCFA`
@@ -32,6 +33,7 @@ type Errors = Partial<Record<'name' | 'phone' | 'zone', string>>
 export default function CartPageClient() {
   const { lines, subtotal, setQuantity, remove, clear } = useCart()
   const { shippingZones, placeOrder, siteConfig: cfg, products } = useStore()
+  const { active: promoActive, discountPercent, percentLabel } = usePromo()
   const router = useRouter()
 
   const [name, setName] = useState('')
@@ -260,7 +262,18 @@ export default function CartPageClient() {
                       Retirer
                     </button>
 
-                    <p className="ml-auto text-base font-semibold">{fcfa(l.price * l.quantity)}</p>
+                    <div className="ml-auto text-right">
+                      <p className="text-base font-semibold">{fcfa(l.price * l.quantity)}</p>
+                      {(l.originalPrice && l.originalPrice > l.price) ? (
+                        <p className="text-xs text-text-muted line-through">
+                          {fcfa(l.originalPrice * l.quantity)}
+                        </p>
+                      ) : promoActive && discountPercent > 0 && l.price > 0 ? (
+                        <p className="text-xs text-text-muted line-through">
+                          {fcfa(Math.round(l.price / (1 - discountPercent / 100)) * l.quantity)}
+                        </p>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </li>
@@ -274,6 +287,31 @@ export default function CartPageClient() {
             <h2 className="display-sm text-lg text-text-primary">Récapitulatif</h2>
 
             <dl className="mt-5 space-y-2.5 text-sm">
+              {(() => {
+                const originalSubtotal = lines.reduce((sum, l) => {
+                  const unitOrig =
+                    l.originalPrice && l.originalPrice > l.price
+                      ? l.originalPrice
+                      : promoActive && discountPercent > 0
+                      ? Math.round(l.price / (1 - discountPercent / 100))
+                      : l.price
+                  return sum + unitOrig * l.quantity
+                }, 0)
+                const discountSaved = Math.max(0, originalSubtotal - subtotal)
+                if (discountSaved <= 0) return null
+                return (
+                  <>
+                    <div className="flex justify-between">
+                      <dt className="text-text-muted">Prix normal</dt>
+                      <dd className="text-text-muted line-through">{fcfa(originalSubtotal)}</dd>
+                    </div>
+                    <div className="flex justify-between font-medium text-text-primary">
+                      <dt>Remise ({percentLabel})</dt>
+                      <dd>-{fcfa(discountSaved)}</dd>
+                    </div>
+                  </>
+                )
+              })()}
               <div className="flex justify-between">
                 <dt className="text-text-muted">Sous-total</dt>
                 <dd>{fcfa(subtotal)}</dd>

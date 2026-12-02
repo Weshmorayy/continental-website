@@ -13,19 +13,19 @@ interface PromoBannerProps {
 }
 
 export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: PromoBannerProps) {
-  const { active, countdown, percentLabel, label } = usePromo()
+  const { showBanners, active, countdown, percentLabel, label, config } = usePromo()
 
-  if (!active) return null
+  if (!showBanners) return null
 
   const desktopSrc =
     variant === 'editorial'
-      ? '/images/promos/decembre-15-editorial-desktop.png'
-      : '/images/promos/decembre-15-desktop.png'
+      ? config.bannerDesktopCatalog
+      : config.bannerDesktopHome
 
   const mobileSrc =
     variant === 'editorial'
-      ? '/images/promos/decembre-15-editorial-mobile.png'
-      : '/images/promos/decembre-15-mobile.png'
+      ? config.bannerMobileCatalog
+      : config.bannerMobileHome
 
   return (
     <section
@@ -68,7 +68,7 @@ export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: 
                 {percentLabel} automatique
               </span>
               <span className="font-medium text-text-primary">
-                {label} · valable sur tout le catalogue{countdown ? ` · ${countdown}` : ''}
+                {label} · valable sur tout le catalogue{active && countdown ? ` · ${countdown}` : ''}
               </span>
             </div>
             <span className="inline-flex items-center gap-1.5 font-semibold text-text-primary group-hover:underline">

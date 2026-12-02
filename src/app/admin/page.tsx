@@ -26,7 +26,7 @@ import {
   ShieldCheck, ExternalLink, Menu, X, Package, ShoppingBag,
   MessageSquare, Image as ImageIcon, Truck, HelpCircle, Settings,
   Database, FolderSync, ChevronRight, AlertTriangle, Loader2, Eye, Home,
-  FileText, BarChart3, Users, ScrollText,
+  FileText, BarChart3, Users, ScrollText, Percent,
 } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { missingEnvVars } from '@/lib/supabase'
@@ -37,6 +37,7 @@ import OrdersTab from '@/components/admin/OrdersTab'
 import ProductsTab from '@/components/admin/ProductsTab'
 import LeadsTab from '@/components/admin/LeadsTab'
 import BannersTab from '@/components/admin/BannersTab'
+import PromosTab from '@/components/admin/PromosTab'
 import ShippingTab from '@/components/admin/ShippingTab'
 import FaqTab from '@/components/admin/FaqTab'
 import MediaTab from '@/components/admin/MediaTab'
@@ -49,7 +50,7 @@ import UsersTab from '@/components/admin/UsersTab'
 import IdentityCard from '@/components/admin/IdentityCard'
 
 type TabKey =
-  | 'orders' | 'products' | 'leads' | 'banners'
+  | 'orders' | 'products' | 'leads' | 'promos' | 'banners'
   | 'shipping' | 'faq' | 'media' | 'content'
   | 'stats' | 'logs' | 'backups' | 'users' | 'settings'
 
@@ -57,6 +58,7 @@ const TABS: { key: TabKey; label: string; icon: React.ElementType }[] = [
   { key: 'orders',   label: 'Commandes',   icon: ShoppingBag },
   { key: 'products', label: 'Catalogue',   icon: Package },
   { key: 'leads',    label: 'Demandes',    icon: MessageSquare },
+  { key: 'promos',   label: 'Promotions',  icon: Percent },
   { key: 'banners',  label: 'Bannières',   icon: ImageIcon },
   { key: 'shipping', label: 'Livraison',   icon: Truck },
   { key: 'faq',      label: 'Questions',   icon: HelpCircle },
@@ -80,6 +82,7 @@ const TAB_TITLE: Record<TabKey, string> = {
   orders: 'Commandes clients',
   products: 'Catalogue produits',
   leads: 'Demandes et contacts',
+  promos: 'Promotions, ruban et bannières',
   banners: 'Bannières du site',
   shipping: 'Zones et frais de livraison',
   faq: 'Questions fréquentes',
@@ -423,6 +426,7 @@ NEXT_PUBLIC_SUPABASE_BUCKET=<nom-du-bucket>`}
           {tab === 'orders'   && <OrdersTab   notify={setToast} />}
           {tab === 'products' && <ProductsTab notify={setToast} />}
           {tab === 'leads'    && <LeadsTab    notify={setToast} newCount={newLeads} />}
+          {tab === 'promos'   && <PromosTab   notify={setToast} />}
           {tab === 'banners'  && <BannersTab  notify={setToast} />}
           {tab === 'shipping' && <ShippingTab notify={setToast} />}
           {tab === 'faq'      && <FaqTab      notify={setToast} />}

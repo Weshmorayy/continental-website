@@ -54,6 +54,7 @@ export interface CartLine {
   name: string
   ref: string
   price: number
+  originalPrice?: number
   image: string
   quantity: number
 }
@@ -117,6 +118,7 @@ function readStored(): CartLine[] {
       name: l.name,
       ref: typeof l.ref === 'string' ? l.ref : '',
       price: l.price,
+      originalPrice: typeof (l as { originalPrice?: unknown }).originalPrice === 'number' ? (l as { originalPrice?: number }).originalPrice : undefined,
       image: typeof l.image === 'string' ? l.image : '',
       quantity: Math.min(l.quantity, 99),
     }))

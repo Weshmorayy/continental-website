@@ -38,7 +38,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const { count, setOpen } = useCart()
-  const { active: promoActive, ribbonText } = usePromo()
+  const { showRibbon, ribbonText } = usePromo()
   // L'en-tête est un composant CLIENT : il ne peut pas lire la base lui-même.
   // Il prend donc les réglages résolus au contexte, qui les a déjà chargés.
   const { siteConfig: cfg } = useStore()
@@ -77,7 +77,7 @@ export default function Header() {
         }`}
       >
         {/* Ruban promotionnel temporaire (auto-expirant selon la période configurée) */}
-        {promoActive && (
+        {showRibbon && (
           <Link
             href="/catalogue"
             className="block bg-text-primary text-white text-[11px] sm:text-xs py-1.5 px-4 text-center font-medium tracking-wide hover:opacity-90 transition-opacity truncate"

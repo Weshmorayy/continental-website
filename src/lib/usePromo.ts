@@ -34,6 +34,8 @@ export function usePromo() {
   const ribbonText =
     config.ribbonText ||
     `${config.label} : ${percentLabel} sur tout le catalogue${countdown ? ` · ${countdown}` : ''}`
+  const showRibbon = active && config.showRibbon
+  const showBanners = config.showBanners && (config.linkBannersToCampaign ? active : true)
 
   return {
     active,
@@ -43,5 +45,7 @@ export function usePromo() {
     percentLabel,
     label: config.label,
     ribbonText,
+    showRibbon,
+    showBanners,
   }
 }
