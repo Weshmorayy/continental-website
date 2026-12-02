@@ -48,8 +48,8 @@ interface Props {
 
 export default function AddToCart({ slug, name, modelRef, price, image, full, lineKey }: Props) {
   const { add, lines } = useCart()
-  const { active } = usePromo()
-  const effectivePrice = active ? getDiscountedPrice(price) : price
+  const { active, config } = usePromo()
+  const effectivePrice = active ? getDiscountedPrice(price, new Date(), config) : price
   const key = lineKey ?? slug
   // Le compteur suit la LIGNE, pas le produit : « Dans le panier (1) » doit
   // décrire le modèle affiché à l'écran, pas un autre modèle de la même fiche.

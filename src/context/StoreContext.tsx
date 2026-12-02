@@ -32,7 +32,7 @@ import type {
 const EMPTY_SETTINGS: SiteSettings = {
   id: 1,
   contact: {}, social: {}, hours: {}, seo: {}, payments: {},
-  delivery: {}, legal: {}, homepage: {}, updated_at: '',
+  delivery: {}, promo: {}, legal: {}, homepage: {}, updated_at: '',
 }
 
 interface StoreValue {

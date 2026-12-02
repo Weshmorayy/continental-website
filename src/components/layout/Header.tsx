@@ -11,6 +11,7 @@ import { useCart } from '@/context/CartContext'
 import { useStore } from '@/context/StoreContext'
 import { whatsappLink } from '@/lib/settings'
 import { useScrollLock } from '@/hooks/useScrollLock'
+import { usePromo } from '@/lib/usePromo'
 
 /*
  * Les adresses portent le slug RÉEL de la catégorie.
@@ -37,6 +38,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const { count, setOpen } = useCart()
+  const { active: promoActive, ribbonText } = usePromo()
   // L'en-tête est un composant CLIENT : il ne peut pas lire la base lui-même.
   // Il prend donc les réglages résolus au contexte, qui les a déjà chargés.
   const { siteConfig: cfg } = useStore()
@@ -69,13 +71,20 @@ export default function Header() {
 
   return (
     <>
-      {/* Barre blanche + filet 1px. Aucun bandeau d'annonce :
-          samsung.com n'en a pas, la version précédente en avait un. */}
       <header
         className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
           scrolled ? 'shadow-[0_1px_12px_rgba(0,0,0,0.06)]' : ''
         }`}
       >
+        {/* Ruban promotionnel temporaire (auto-expirant selon la période configurée) */}
+        {promoActive && (
+          <Link
+            href="/catalogue"
+            className="block bg-text-primary text-white text-[11px] sm:text-xs py-1.5 px-4 text-center font-medium tracking-wide hover:opacity-90 transition-opacity truncate"
+          >
+            {ribbonText} · <span className="underline">Voir le catalogue</span>
+          </Link>
+        )}
         <div className="w-full hairline">
           <div className="container-site flex items-center justify-between h-16 lg:h-20">
 

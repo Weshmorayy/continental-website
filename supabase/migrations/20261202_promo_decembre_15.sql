@@ -1,6 +1,19 @@
 -- Offre de décembre Continental : -15 % sur tout le catalogue du 2 au 15 décembre 2026.
--- Auto-expirante : passé le 15 décembre 2026 à 23:59:59 UTC (heure de Dakar),
--- les prix normaux s'appliquent à nouveau sans aucune modification de base.
+-- Auto-expirante et pilotable depuis /admin (colonne `site_settings.promo`).
+
+alter table public.site_settings
+  add column if not exists promo jsonb default '{}'::jsonb;
+
+update public.site_settings
+set promo = jsonb_build_object(
+  'enabled', true,
+  'label', 'Offre de décembre',
+  'discountPercent', 15,
+  'startsAt', '2026-12-02T00:00:00Z',
+  'endsAt', '2026-12-15T23:59:59Z',
+  'ribbonText', 'Offre de décembre : -15 % sur tout le catalogue du 2 au 15 décembre'
+)
+where id = 1 and (promo is null or promo = '{}'::jsonb);
 
 create or replace function public.create_order(
   p_items              jsonb,
@@ -55,11 +68,32 @@ declare
   v_new_id        uuid;
   v_recent        int;
   v_attempt       int;
-  v_promo_active  boolean := (
-    now() >= '2026-12-02T00:00:00Z'::timestamptz
-    and now() <= '2026-12-15T23:59:59Z'::timestamptz
-  );
+  v_promo         jsonb;
+  v_promo_enabled boolean := true;
+  v_promo_pct     numeric := 15;
+  v_promo_start   timestamptz := '2026-12-02T00:00:00Z'::timestamptz;
+  v_promo_end     timestamptz := '2026-12-15T23:59:59Z'::timestamptz;
+  v_promo_active  boolean := false;
 begin
+  select coalesce(promo, '{}'::jsonb) into v_promo
+    from public.site_settings where id = 1;
+
+  if v_promo is not null and v_promo <> '{}'::jsonb then
+    v_promo_enabled := coalesce((v_promo->>'enabled')::boolean, true);
+    v_promo_pct := coalesce((v_promo->>'discountPercent')::numeric, 15);
+    if coalesce(v_promo->>'startsAt', '') <> '' then
+      v_promo_start := (v_promo->>'startsAt')::timestamptz;
+    end if;
+    if coalesce(v_promo->>'endsAt', '') <> '' then
+      v_promo_end := (v_promo->>'endsAt')::timestamptz;
+    end if;
+  end if;
+
+  v_promo_active := v_promo_enabled
+    and v_promo_pct > 0
+    and v_promo_pct <= 90
+    and now() >= v_promo_start
+    and now() <= v_promo_end;
   if nullif(btrim(coalesce(p_honeypot, '')), '') is not null then
     raise exception 'COMMANDE_REFUSEE';
   end if;
@@ -203,7 +237,7 @@ begin
     end if;
 
     if v_promo_active and v_price > 0 then
-      v_price := round(v_price * 0.85);
+      v_price := round(v_price * (1 - v_promo_pct / 100.0));
     end if;
 
     if coalesce(v_product.free_delivery, false) then

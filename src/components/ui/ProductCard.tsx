@@ -15,7 +15,6 @@ import { ShieldCheck } from 'lucide-react'
 import type { Product } from '@/data/products'
 import AddToCart from '@/components/cart/AddToCart'
 import PromoPrice from '@/components/ui/PromoPrice'
-import { PROMO_PERCENT_LABEL } from '@/lib/promo'
 import { usePromo } from '@/lib/usePromo'
 
 interface ProductCardProps {
@@ -45,10 +44,10 @@ export default function ProductCard({ product, size = 'default' }: ProductCardPr
    * disputeraient la ligne. La rubrique l'emporte, parce que c'est elle qui
    * décide de l'achat — « -15 % » dit plus qu'« Inverter A+ ».
    */
-  const { active: promoActive } = usePromo()
+  const { active: promoActive, percentLabel } = usePromo()
   const rubriques = product.badges ?? []
   const pill = promoActive && product.price > 0
-    ? PROMO_PERCENT_LABEL
+    ? percentLabel
     : (rubriques[0]?.label ?? product.badge)
 
   return (

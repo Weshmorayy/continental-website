@@ -192,6 +192,7 @@ export interface SiteSettings {
   seo: Record<string, unknown>
   payments: Record<string, boolean>
   delivery: Record<string, unknown>
+  promo?: Record<string, unknown>
   legal: Record<string, string>
   homepage: Record<string, unknown>
   updated_at: string

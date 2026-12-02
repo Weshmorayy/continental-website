@@ -13,7 +13,7 @@ interface PromoBannerProps {
 }
 
 export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: PromoBannerProps) {
-  const { active, countdown } = usePromo()
+  const { active, countdown, percentLabel, label } = usePromo()
 
   if (!active) return null
 
@@ -65,10 +65,10 @@ export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: 
           <div className="hairline flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3.5 text-xs sm:px-7">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="rounded-full bg-text-primary px-3 py-0.5 text-[11px] font-semibold text-white">
-                -15 % automatique
+                {percentLabel} automatique
               </span>
               <span className="font-medium text-text-primary">
-                Offre valable sur tout le catalogue{countdown ? ` · ${countdown}` : ''}
+                {label} · valable sur tout le catalogue{countdown ? ` · ${countdown}` : ''}
               </span>
             </div>
             <span className="inline-flex items-center gap-1.5 font-semibold text-text-primary group-hover:underline">
