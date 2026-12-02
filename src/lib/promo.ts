@@ -110,13 +110,14 @@ export function getPromoCountdownLabel(
   return `Encore ${daysLeft} jours`
 }
 
-/** Évite d'afficher deux fois « -15 % » si le produit porte déjà une pastille manuelle (ex: "- 15%", "-15 %"). */
+/** Évite d'afficher deux fois une pastille promo si le produit porte déjà un badge manuel (ex: "- 15%", "-10%", "promo"). */
 export function isDuplicatePromoBadge(badge: string | null | undefined, discountPercent = 15): boolean {
   if (!badge) return false
   const compact = badge.replace(/\s+/g, '').toLowerCase()
   if (!compact) return false
   return (
     compact.includes(`${discountPercent}%`) ||
+    /^-\d+%$/.test(compact) ||
     compact === 'promo' ||
     compact === 'promotion'
   )

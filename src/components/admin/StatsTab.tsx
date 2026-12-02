@@ -244,9 +244,9 @@ interface Tile {
 
 function TileGrid({ tiles }: { tiles: Tile[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {tiles.map(({ label, value, icon: Icon, tone = 'neutral', change, hint }) => (
-        <Card key={label} className="p-4">
+        <Card key={label} className="min-w-0 overflow-hidden p-4">
           <div className="flex items-start justify-between gap-2">
             <p className="admin-label leading-snug">{label}</p>
             <Icon size={17} strokeWidth={1.5} className="flex-shrink-0 text-text-muted" aria-hidden="true" />
@@ -292,8 +292,8 @@ function RankedList({
     <ul className="space-y-3">
       {shown.map((row) => (
         <li key={row.value}>
-          <div className="mb-1.5 flex justify-between gap-3 text-sm">
-            <span className="truncate text-text-body" title={row.value}>
+          <div className="mb-1.5 flex min-w-0 justify-between gap-3 text-sm">
+            <span className="min-w-0 flex-1 truncate text-text-body" title={row.value}>
               {labelOf(row.value)}
             </span>
             <span className="shrink-0 text-text-muted">
@@ -568,7 +568,7 @@ export default function StatsTab() {
   /* ── rendu ──────────────────────────────────────────────────────────────── */
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4 overflow-hidden">
       {/* ── barre d'outils : période, découpage, actualisation ── */}
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">

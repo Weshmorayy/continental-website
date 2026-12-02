@@ -13,6 +13,7 @@ import {
 } from '@/lib/promo'
 import { deepEqual } from '@/lib/deepEqual'
 import { Card, Button, Field, TextInput, Toggle } from '@/components/admin/ui'
+import ImagePicker from '@/components/admin/ImagePicker'
 
 type Notify = (t: { message: string; tone: 'ok' | 'error' }) => void
 
@@ -150,30 +151,30 @@ export default function PromosTab({ notify }: { notify: Notify }) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Bannière Accueil — Desktop (1920×600)">
-              <TextInput
-                value={draft.bannerDesktopHome}
-                onChange={(e) => setField('bannerDesktopHome', e.target.value)}
-              />
-            </Field>
-            <Field label="Bannière Accueil — Mobile (1080×1350)">
-              <TextInput
-                value={draft.bannerMobileHome}
-                onChange={(e) => setField('bannerMobileHome', e.target.value)}
-              />
-            </Field>
-            <Field label="Bannière Catalogue — Desktop (1920×600)">
-              <TextInput
-                value={draft.bannerDesktopCatalog}
-                onChange={(e) => setField('bannerDesktopCatalog', e.target.value)}
-              />
-            </Field>
-            <Field label="Bannière Catalogue — Mobile (1080×1350)">
-              <TextInput
-                value={draft.bannerMobileCatalog}
-                onChange={(e) => setField('bannerMobileCatalog', e.target.value)}
-              />
-            </Field>
+            <ImagePicker
+              label="Bannière Accueil — Desktop (1920×600)"
+              value={draft.bannerDesktopHome}
+              onChange={(next) => setField('bannerDesktopHome', next ?? '')}
+              folder="promo"
+            />
+            <ImagePicker
+              label="Bannière Accueil — Mobile (1080×1350)"
+              value={draft.bannerMobileHome}
+              onChange={(next) => setField('bannerMobileHome', next ?? '')}
+              folder="promo"
+            />
+            <ImagePicker
+              label="Bannière Catalogue — Desktop (1920×600)"
+              value={draft.bannerDesktopCatalog}
+              onChange={(next) => setField('bannerDesktopCatalog', next ?? '')}
+              folder="promo"
+            />
+            <ImagePicker
+              label="Bannière Catalogue — Mobile (1080×1350)"
+              value={draft.bannerMobileCatalog}
+              onChange={(next) => setField('bannerMobileCatalog', next ?? '')}
+              folder="promo"
+            />
           </div>
         </div>
       </Card>
@@ -202,10 +203,10 @@ export default function PromosTab({ notify }: { notify: Notify }) {
               {badgedProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-xs"
+                  className="flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-border px-3 py-2 text-xs"
                 >
-                  <span className="truncate font-medium text-text-primary">{p.name}</span>
-                  <span className="flex items-center gap-1 rounded-full bg-bg-secondary px-2 py-0.5 font-semibold text-text-primary">
+                  <span className="min-w-0 flex-1 truncate font-medium text-text-primary">{p.name}</span>
+                  <span className="flex shrink-0 items-center gap-1 rounded-full bg-bg-secondary px-2 py-0.5 font-semibold text-text-primary">
                     <Percent className="h-3 w-3" />
                     {p.badge}
                   </span>
