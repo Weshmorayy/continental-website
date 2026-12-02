@@ -1,5 +1,6 @@
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import PromoBanner from '@/components/sections/PromoBanner'
 import { CatalogueGridLazy } from '@/components/sections/CatalogueGrid'
 import { generatePageMetadata } from '@/lib/seo'
 import { getSiteProducts, getSiteCategories } from '@/lib/atelier'
@@ -46,7 +47,11 @@ export default async function CataloguePage() {
           </div>
         </section>
 
-        <CatalogueGridLazy products={products} categories={categories} />
+        <PromoBanner variant="editorial" href="#catalogue-grid" />
+
+        <div id="catalogue-grid">
+          <CatalogueGridLazy products={products} categories={categories} />
+        </div>
       </main>
       <Footer />
     </>

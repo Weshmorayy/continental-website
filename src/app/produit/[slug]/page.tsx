@@ -9,6 +9,7 @@ import ProductCard from '@/components/ui/ProductCard'
 import ProductViewCounter from '@/components/ProductViewCounter'
 import AddToCart from '@/components/cart/AddToCart'
 import VariantPicker from '@/components/ui/VariantPicker'
+import PromoPrice from '@/components/ui/PromoPrice'
 import { getProductBySlug, getRelatedProducts, type Product } from '@/data/products'
 import { getSiteProducts, getSiteSettings } from '@/lib/atelier'
 import { generatePageMetadata } from '@/lib/seo'
@@ -224,19 +225,9 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
                 ) : (
                   <div className="mt-8 py-7 hairline border-t border-border">
                     <span className="product-ref text-text-muted">Prix indicatif</span>
-                    <p className="display-md text-text-primary text-3xl sm:text-4xl mt-1">
-                      {/* Un prix à 0 est un champ vide, pas un prix. Sans ce
-                          garde-fou la fiche annonçait « 0 FCFA » — soit un
-                          produit gratuit, soit une fiche cassée. */}
-                      {product.price > 0 ? (
-                        <>
-                          {product.price.toLocaleString('fr-FR')}{' '}
-                          <span className="text-lg font-medium text-text-muted">FCFA</span>
-                        </>
-                      ) : (
-                        <span className="font-medium">Prix sur demande</span>
-                      )}
-                    </p>
+                    <div className="mt-1">
+                      <PromoPrice price={product.price} variant="detail" />
+                    </div>
                     <p className="text-xs text-text-muted mt-2">
                       {product.price > 0
                         ? 'Confirmé à la commande'

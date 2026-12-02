@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
 import { getBlock, getSlotProduct } from '@/lib/atelier'
 import { objectPositionStyle } from '@/lib/images'
+import PromoPrice from '@/components/ui/PromoPrice'
 
 /**
  * Héros — structure calquée sur samsung.com : colonne unique
@@ -116,12 +117,7 @@ export default async function HeroSection() {
               <p className="mt-6 text-sm text-text-muted">
                 <span className="font-medium text-text-primary">{featured.name}</span>
                 {featured.ref && <span> — Réf. {featured.ref}</span>}
-                {priceLabel && (
-                  <>
-                    {' — '}
-                    <span className="font-semibold text-text-primary">{priceLabel}</span>
-                  </>
-                )}
+                {featured.price > 0 && <PromoPrice price={featured.price} variant="inline" />}
               </p>
             )}
           </div>

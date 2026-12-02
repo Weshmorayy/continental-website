@@ -25,6 +25,7 @@ import React, { useState } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import AddToCart from '@/components/cart/AddToCart'
 import TechSpecTable from '@/components/ui/TechSpecTable'
+import PromoPrice from '@/components/ui/PromoPrice'
 import type { ProductVariant } from '@/data/products'
 
 interface Props {
@@ -84,10 +85,9 @@ export default function VariantPicker({
         </div>
       </fieldset>
 
-      <p className="display-md text-text-primary text-3xl sm:text-4xl mt-6">
-        {price.toLocaleString('fr-FR')}{' '}
-        <span className="text-lg font-medium text-text-muted">FCFA</span>
-      </p>
+      <div className="mt-6">
+        <PromoPrice price={price} variant="detail" />
+      </div>
       <p className="text-xs text-text-muted mt-2">Confirmé à la commande</p>
 
       {/* Le nom porte le modèle : c'est ce que le vendeur lit dans la commande,

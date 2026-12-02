@@ -21,12 +21,14 @@ import Link from 'next/link'
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 import { useScrollLock } from '@/hooks/useScrollLock'
+import { usePromo } from '@/lib/usePromo'
 
 const fcfa = (n: number) =>
   `${new Intl.NumberFormat('fr-FR').format(n).replace(/ /g, ' ')} FCFA`
 
 export default function CartDrawer() {
   const { lines, count, subtotal, open, setOpen, setQuantity, remove } = useCart()
+  const { active: promoActive } = usePromo()
   const panelRef = useRef<HTMLDivElement>(null)
 
   /* Le tiroir est un `dialog`modal : il doit rendre le focus, répondre à
@@ -212,6 +214,11 @@ export default function CartDrawer() {
             </ul>
 
             <div className="hairline px-5 py-5">
+              {promoActive && (
+                <p className="mb-3 rounded-lg bg-bg-secondary px-3 py-2 text-xs font-medium text-text-primary">
+                  Offre de décembre : -15 % appliqué automatiquement jusqu&apos;au 15 décembre.
+                </p>
+              )}
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-text-muted">Sous-total</span>
                 <span className="display-sm text-xl">{fcfa(subtotal)}</span>

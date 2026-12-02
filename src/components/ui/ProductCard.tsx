@@ -14,6 +14,9 @@ import Link from 'next/link'
 import { ShieldCheck } from 'lucide-react'
 import type { Product } from '@/data/products'
 import AddToCart from '@/components/cart/AddToCart'
+import PromoPrice from '@/components/ui/PromoPrice'
+import { PROMO_PERCENT_LABEL } from '@/lib/promo'
+import { usePromo } from '@/lib/usePromo'
 
 interface ProductCardProps {
   product: Product
@@ -42,8 +45,11 @@ export default function ProductCard({ product, size = 'default' }: ProductCardPr
    * disputeraient la ligne. La rubrique l'emporte, parce que c'est elle qui
    * décide de l'achat — « -15 % » dit plus qu'« Inverter A+ ».
    */
+  const { active: promoActive } = usePromo()
   const rubriques = product.badges ?? []
-  const pill = rubriques[0]?.label ?? product.badge
+  const pill = promoActive && product.price > 0
+    ? PROMO_PERCENT_LABEL
+    : (rubriques[0]?.label ?? product.badge)
 
   return (
     <article className="card-product group flex flex-col">
@@ -113,22 +119,7 @@ export default function ProductCard({ product, size = 'default' }: ProductCardPr
             <span className="text-xs text-text-muted">
               {(product.variants?.length ?? 0) > 1 ? 'À partir de' : 'Prix indicatif'}
             </span>
-            <span className="price-tag">
-              {/*
-                Un prix à 0 n'est pas un prix : c'est un champ non renseigné.
-                Affiché tel quel, il annonçait « 0 FCFA » — le visiteur y lit un
-                produit gratuit ou une fiche cassée, jamais « prix à confirmer ».
-                On le dit donc, au lieu de laisser un zéro parler à notre place.
-              */}
-              {product.price > 0 ? (
-                <>
-                  {product.price.toLocaleString('fr-FR')}{' '}
-                  <span className="text-sm font-medium text-text-muted">FCFA</span>
-                </>
-              ) : (
-                <span className="text-sm font-medium text-text-muted">Prix sur demande</span>
-              )}
-            </span>
+            <PromoPrice price={product.price} variant="card" />
           </div>
 
           <div className="flex items-center gap-2 mt-4">

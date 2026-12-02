@@ -1,6 +1,7 @@
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import HeroSection from '@/components/sections/HeroSection'
+import PromoBanner from '@/components/sections/PromoBanner'
 import GammesSection from '@/components/sections/GammesSection'
 import BestsellerSection from '@/components/sections/BestsellerSection'
 import ArgumentsSection from '@/components/sections/ArgumentsSection'
@@ -23,6 +24,7 @@ export default async function HomePage() {
       <Header />
       <main>
         <HeroSection />
+        <PromoBanner variant="photo" />
         <GammesSection />
         <BestsellerSection />
         <ArgumentsSection />

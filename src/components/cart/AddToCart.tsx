@@ -17,6 +17,8 @@
 import React from 'react'
 import { ShoppingBag, Check } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
+import { getDiscountedPrice } from '@/lib/promo'
+import { usePromo } from '@/lib/usePromo'
 
 interface Props {
   slug: string
@@ -46,6 +48,8 @@ interface Props {
 
 export default function AddToCart({ slug, name, modelRef, price, image, full, lineKey }: Props) {
   const { add, lines } = useCart()
+  const { active } = usePromo()
+  const effectivePrice = active ? getDiscountedPrice(price) : price
   const key = lineKey ?? slug
   // Le compteur suit la LIGNE, pas le produit : « Dans le panier (1) » doit
   // décrire le modèle affiché à l'écran, pas un autre modèle de la même fiche.
@@ -54,7 +58,7 @@ export default function AddToCart({ slug, name, modelRef, price, image, full, li
   return (
     <button
       type="button"
-      onClick={() => add({ key, slug, name, ref: modelRef, price, image })}
+      onClick={() => add({ key, slug, name, ref: modelRef, price: effectivePrice, image })}
       className={full ? 'btn-accent w-full justify-center py-4 text-sm' : 'btn-accent flex-1 justify-center px-4 py-2.5 text-xs'}
       aria-label={`Ajouter ${name} au panier`}
     >
