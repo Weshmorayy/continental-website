@@ -731,7 +731,7 @@ export default function StatsTab() {
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Pages les plus consultées">
+        <Card title="Pages les plus consultées" className="min-w-0 overflow-hidden">
           <div className="p-5">
             {report ? (
               <RankedList
@@ -751,7 +751,7 @@ export default function StatsTab() {
           </div>
         </Card>
 
-        <Card title="Sources de trafic">
+        <Card title="Sources de trafic" className="min-w-0 overflow-hidden">
           <div className="p-5">
             {report ? (
               <RankedList
@@ -775,12 +775,12 @@ export default function StatsTab() {
       {report && (
         <>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title="Appareils" action={<Monitor size={15} className="text-text-muted" />}>
+            <Card title="Appareils" className="min-w-0 overflow-hidden" action={<Monitor size={15} className="text-text-muted" />}>
               <div className="p-5">
                 <RankedList rows={report.devices} total={visitors} empty="Aucun appareil identifié" />
               </div>
             </Card>
-            <Card title="Navigateurs" action={<Compass size={15} className="text-text-muted" />}>
+            <Card title="Navigateurs" className="min-w-0 overflow-hidden" action={<Compass size={15} className="text-text-muted" />}>
               <div className="p-5">
                 <RankedList rows={report.browsers} total={visitors} empty="Aucun navigateur identifié" />
               </div>
@@ -788,21 +788,21 @@ export default function StatsTab() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title="Pays" action={<Globe size={15} className="text-text-muted" />}>
+            <Card title="Pays" className="min-w-0 overflow-hidden" action={<Globe size={15} className="text-text-muted" />}>
               <div className="p-5">
                 <RankedList rows={report.countries} total={visitors} empty="Aucun pays identifié" />
               </div>
             </Card>
 
-            <Card title="Produits les plus consultés">
+            <Card title="Produits les plus consultés" className="min-w-0 overflow-hidden">
               <div className="p-5">
                 {topProducts.length === 0 ? (
                   <EmptyState title="Aucune fiche produit consultée" />
                 ) : (
                   <ul className="space-y-2.5">
                     {topProducts.map((p) => (
-                      <li key={p.name} className="flex items-center justify-between gap-3 text-sm">
-                        <span className="truncate text-text-body">{p.name}</span>
+                      <li key={p.name} className="flex min-w-0 items-center justify-between gap-3 text-sm">
+                        <span className="min-w-0 flex-1 truncate text-text-body">{p.name}</span>
                         <span className="flex shrink-0 items-center gap-1.5 text-text-muted">
                           <Eye size={13} aria-hidden="true" />
                           {p.count.toLocaleString('fr-FR')}
@@ -818,7 +818,7 @@ export default function StatsTab() {
           {/* Les événements n'apparaissent que s'il y en a : une carte vide
               en permanence apprendrait à ignorer la section. */}
           {report.events.length > 0 && (
-            <Card title="Actions suivies">
+            <Card title="Actions suivies" className="min-w-0 overflow-hidden">
               <div className="p-5">
                 <RankedList
                   rows={report.events}

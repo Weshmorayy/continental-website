@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import Link from 'next/link'
 import { Save, Percent, ImageIcon, ExternalLink } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import {
@@ -17,7 +16,13 @@ import ImagePicker from '@/components/admin/ImagePicker'
 
 type Notify = (t: { message: string; tone: 'ok' | 'error' }) => void
 
-export default function PromosTab({ notify }: { notify: Notify }) {
+export default function PromosTab({
+  notify,
+  onOpenCatalogue,
+}: {
+  notify: Notify
+  onOpenCatalogue?: () => void
+}) {
   const { settings, products, saveSettings, refresh } = useStore()
   const [draft, setDraft] = useState<PromoConfig>(() => resolvePromoConfig(settings.promo))
   const [saving, setSaving] = useState(false)
@@ -182,14 +187,17 @@ export default function PromosTab({ notify }: { notify: Notify }) {
       <Card
         title={`Pastilles & mises en avant produits (${badgedProducts.length})`}
         action={
-          <Link
-            href="/admin#products"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-text-primary"
-          >
-            <ImageIcon className="h-3.5 w-3.5" />
-            Gérer dans Catalogue
-            <ExternalLink className="h-3 w-3" />
-          </Link>
+          onOpenCatalogue ? (
+            <button
+              type="button"
+              onClick={onOpenCatalogue}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-text-primary"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              Gérer dans Catalogue
+              <ExternalLink className="h-3 w-3" />
+            </button>
+          ) : undefined
         }
       >
         <div className="p-5">

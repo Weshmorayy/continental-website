@@ -426,7 +426,7 @@ NEXT_PUBLIC_SUPABASE_BUCKET=<nom-du-bucket>`}
           {tab === 'orders'   && <OrdersTab   notify={setToast} />}
           {tab === 'products' && <ProductsTab notify={setToast} />}
           {tab === 'leads'    && <LeadsTab    notify={setToast} newCount={newLeads} />}
-          {tab === 'promos'   && <PromosTab   notify={setToast} />}
+          {tab === 'promos'   && <PromosTab   notify={setToast} onOpenCatalogue={() => setTab('products')} />}
           {tab === 'banners'  && <BannersTab  notify={setToast} />}
           {tab === 'shipping' && <ShippingTab notify={setToast} />}
           {tab === 'faq'      && <FaqTab      notify={setToast} />}
