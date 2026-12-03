@@ -58,15 +58,21 @@ export default function AddToCart({ slug, name, modelRef, price, image, full, li
   return (
     <button
       type="button"
-      onClick={() => add({
-        key,
-        slug,
-        name,
-        ref: modelRef,
-        price: effectivePrice,
-        originalPrice: active && effectivePrice < price ? price : undefined,
-        image,
-      })}
+      onClick={() => {
+        add({
+          key,
+          slug,
+          name,
+          ref: modelRef,
+          price: effectivePrice,
+          originalPrice: active && effectivePrice < price ? price : undefined,
+          image,
+        })
+        try {
+          (window as unknown as { umami?: { track: (e: string, d?: Record<string, unknown>) => void } })
+            .umami?.track('add_to_cart', { slug, name, ref: modelRef, price: effectivePrice })
+        } catch {}
+      }}
       className={full ? 'btn-accent w-full justify-center py-4 text-sm' : 'btn-accent flex-1 justify-center px-4 py-2.5 text-xs'}
       aria-label={`Ajouter ${name} au panier`}
     >

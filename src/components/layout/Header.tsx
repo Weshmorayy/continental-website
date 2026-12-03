@@ -80,6 +80,7 @@ export default function Header() {
         {showRibbon && (
           <Link
             href="/catalogue"
+            data-umami-event="click_promo_ribbon"
             className="block bg-text-primary text-white text-[11px] sm:text-xs py-1.5 px-4 text-center font-medium tracking-wide hover:opacity-90 transition-opacity truncate"
           >
             {ribbonText} · <span className="underline">Voir le catalogue</span>
@@ -162,6 +163,7 @@ export default function Header() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="click_devis_whatsapp"
                 className="hidden xl:inline-flex btn-accent px-5 py-2.5 text-xs ml-2"
               >
                 <PhoneCall size={15} />

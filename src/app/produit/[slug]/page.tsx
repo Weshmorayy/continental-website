@@ -135,9 +135,38 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
    * donc sa mise en page d'origine, prix et bouton rendus par le serveur.
    */
   const hasVariants = (product.variants?.length ?? 0) > 1
+  const productUrl = `${cfg.url.replace(/\/+$/, '')}/produit/${product.slug}`
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    sku: product.ref,
+    description: product.description || product.shortDesc || `${product.name} Continental®`,
+    image: product.images?.length ? product.images : (product.image ? [product.image] : []),
+    brand: { '@type': 'Brand', name: 'Continental®' },
+    ...(product.price > 0
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: productUrl,
+            priceCurrency: 'XOF',
+            price: product.price,
+            availability: product.inStock === false
+              ? 'https://schema.org/OutOfStock'
+              : 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+          },
+        }
+      : {}),
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}
+      />
       <Header />
       {/* Îlot client invisible : compte la consultation de la fiche.
           Voir le commentaire de ProductViewCounter pour pourquoi cela ne peut

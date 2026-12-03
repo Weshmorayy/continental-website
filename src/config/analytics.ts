@@ -18,14 +18,14 @@
  */
 
 /** Domaine public d'Umami, sans barre oblique finale. */
-export const UMAMI_URL = (process.env.NEXT_PUBLIC_UMAMI_URL ?? '').trim().replace(/\/+$/, '')
+export const UMAMI_URL = (process.env.NEXT_PUBLIC_UMAMI_URL ?? 'https://stats.continentalsn.com').trim().replace(/\/+$/, '')
 
-export const UMAMI_WEBSITE_ID = (process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '').trim()
+export const UMAMI_WEBSITE_ID = (process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '1e7225fb-18c1-456e-9f8e-8fb34cf2c8bb').trim()
 
 /** `true` seulement si les deux variables publiques sont renseignées. */
 export const isAnalyticsEnabled = Boolean(UMAMI_URL && UMAMI_WEBSITE_ID)
 
-export const UMAMI_SCRIPT_SRC = isAnalyticsEnabled ? `${UMAMI_URL}/measure` : ''
+export const UMAMI_SCRIPT_SRC = isAnalyticsEnabled ? `${UMAMI_URL}/recorder.js` : ''
 
 /**
  * Nom de la fonction de filtrage, telle que `data-before-send` l'attend.
