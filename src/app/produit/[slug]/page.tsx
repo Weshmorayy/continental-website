@@ -14,6 +14,9 @@ import { getProductBySlug, getRelatedProducts, type Product } from '@/data/produ
 import { getSiteProducts, getSiteSettings } from '@/lib/atelier'
 import { generatePageMetadata } from '@/lib/seo'
 
+export const dynamicParams = true
+export const revalidate = 300
+
 /**
  * Les routes sont générées depuis le contenu RÉEL (admin s'il répond, données
  * locales sinon). Sans cela, un produit ajouté dans l'admin n'aurait pas de
