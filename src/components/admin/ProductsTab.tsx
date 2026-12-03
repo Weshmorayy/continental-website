@@ -931,7 +931,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
                   label="Mis en avant"
                 />
                 <Toggle
-                  checked={editing.free_delivery ?? false}
+                  checked={editing.free_delivery ?? true}
                   onChange={(free_delivery) => setEditing({ ...editing, free_delivery })}
                   label="Livraison offerte"
                 />
