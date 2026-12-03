@@ -9,7 +9,7 @@ import { objectPositionStyle } from '@/lib/images'
 import { Award, Wind, Users, MapPin, ArrowUpRight, ShoppingBag } from 'lucide-react'
 
 export const metadata = generatePageMetadata({
-  title: 'À Propos — Continental®',
+  title: 'À Propos · Continental®',
   description:
     'Découvrez la marque Continental® : spécialiste dakarois de la ventilation haute performance, de la climatisation Inverter tropicalisée et du téléviseur connecté. Notre mission, notre engagement qualité.',
   path: '/a-propos',
@@ -275,7 +275,7 @@ export default async function AProposPage() {
                 {ctaBlock?.title ?? "Besoin d'un conseil avant d'acheter ?"}
               </h2>
               <p className="mt-2 text-sm text-text-body leading-relaxed">
-                {ctaBlock?.body ?? `Équipe locale à ${cfg.contact.city}, ${cfg.contact.country} — disponible 7 jours sur 7.`}
+                {ctaBlock?.body ?? `Équipe locale à ${cfg.contact.city}, ${cfg.contact.country} · disponible 7 jours sur 7.`}
               </p>
             </div>
 

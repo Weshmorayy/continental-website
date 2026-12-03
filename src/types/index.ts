@@ -15,7 +15,7 @@ export interface Product {
   images: string[]     // Chemins relatifs depuis /public
   features: string[]   // Liste des caractéristiques
   inStock: boolean
-  badge?: string       // Ex: 'Nouveau', 'Best-seller' — optionnel
+  badge?: string       // Ex: 'Nouveau', 'Best-seller' · optionnel
   /**
    * Accroche affichée sous le titre, une ou deux phrases.
    *

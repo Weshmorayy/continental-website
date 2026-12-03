@@ -34,8 +34,8 @@ export const OBJECT_FIT_OPTIONS: { value: string; label: string }[] = [
 /** Valeurs de `object-position` proposées. Traduites pour un commerçant. */
 export const OBJECT_POSITION_OPTIONS: { value: string; label: string }[] = [
   { value: '', label: 'Par défaut (centré)' },
-  { value: 'center top', label: 'Haut — on garde le dessus de l’image' },
-  { value: 'center bottom', label: 'Bas — on garde le dessous' },
+  { value: 'center top', label: 'Haut · on garde le dessus de l’image' },
+  { value: 'center bottom', label: 'Bas · on garde le dessous' },
   { value: 'left center', label: 'Gauche' },
   { value: 'right center', label: 'Droite' },
   { value: 'left top', label: 'Coin haut gauche' },

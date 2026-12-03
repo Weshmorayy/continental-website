@@ -26,7 +26,7 @@ export default function PromoPrice({ price, variant = 'card', hideBadge = false 
   if (variant === 'inline') {
     return (
       <>
-        {' — '}
+        {' · '}
         <span className="font-semibold text-text-primary">{fmt(discounted)} FCFA</span>
         {hasDiscount && (
           <>

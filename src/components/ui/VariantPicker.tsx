@@ -60,7 +60,7 @@ export default function VariantPicker({
     <div className="mt-8 py-7 hairline border-t border-border">
       <fieldset>
         <legend className="product-ref text-text-muted">
-          Modèle — <span className="text-text-primary">{selected.label}</span>
+          Modèle · <span className="text-text-primary">{selected.label}</span>
         </legend>
 
         <div className="mt-3 flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export default function VariantPicker({
       <div className="mt-6">
         <AddToCart
           slug={slug}
-          name={`${name} — ${selected.label}`}
+          name={`${name} · ${selected.label}`}
           price={price}
           image={image}
           /*

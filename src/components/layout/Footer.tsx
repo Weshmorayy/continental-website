@@ -58,7 +58,7 @@ export default async function Footer() {
               className="h-10 w-auto object-contain mb-5"
             />
             <p className="text-text-body text-sm leading-relaxed max-w-sm">
-              Continental® — ventilation, climatisation Inverter et téléviseurs
+              Continental® · ventilation, climatisation Inverter et téléviseurs
               adaptés au climat de Dakar. Chaque modèle est livré avec garantie
               fabricant 2 ans.
             </p>

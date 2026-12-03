@@ -52,7 +52,7 @@ export default function GammePlaceholder({
     <div
       className="flex h-full w-full flex-col items-center justify-center gap-4 bg-bg-secondary"
       role="img"
-      aria-label={hint ? `${label} — illustration temporaire` : label}
+      aria-label={hint ? `${label} · illustration temporaire` : label}
     >
       <Glyph
         size={72}

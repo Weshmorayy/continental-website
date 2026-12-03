@@ -125,7 +125,7 @@ export default function ImagePicker({
           {shown.length === 0 ? (
             <p className="px-1 py-6 text-center text-xs text-text-muted">
               {media.length === 0
-                ? 'Médiathèque vide — déposez une image pour commencer.'
+                ? 'Médiathèque vide · déposez une image pour commencer.'
                 : 'Aucune image ne correspond à ce filtre.'}
             </p>
           ) : (

@@ -28,7 +28,7 @@ export function generatePageMetadata({
   image,
   noIndex = false,
 }: PageMetaOptions): Metadata {
-  const fullTitle = `${title} — ${siteConfig.name}`
+  const fullTitle = `${title} · ${siteConfig.name}`
   const desc = description ?? siteConfig.description
   const url = `${siteConfig.url}${path}`
   const ogImage = image ?? siteConfig.seo.ogImage

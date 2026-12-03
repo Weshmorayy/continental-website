@@ -7,7 +7,7 @@ export const siteConfig = {
   name: 'Continental®',
   tagline: "L'air de la performance.",
   description:
-    'Ventilateurs sur pied, muraux et climatiseurs Continental® — qualité certifiée, garantie 2 ans. Livraison à Dakar et banlieue.',
+    'Ventilateurs sur pied, muraux et climatiseurs Continental® · qualité certifiée, garantie 2 ans. Livraison à Dakar et banlieue.',
   url: 'https://continental-dakar.com',
 
   contact: {

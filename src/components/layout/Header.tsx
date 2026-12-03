@@ -89,7 +89,7 @@ export default function Header() {
         <div className="w-full hairline">
           <div className="container-site flex items-center justify-between h-16 lg:h-20">
 
-            <Link href="/" className="flex-shrink-0" aria-label="Continental® — accueil">
+            <Link href="/" className="flex-shrink-0" aria-label="Continental® · accueil">
               {/*
                 * Le logo est un BLOC vertical : la grande marque « C » posée
                 * au-dessus du mot CONTINENTAL, et non une ligne de texte

@@ -243,14 +243,14 @@ export async function getSiteCategories() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   SOURCE SUPABASE — le portail d'administration de ce projet
+   SOURCE SUPABASE · le portail d'administration de ce projet
    ──────────────────────────────────────────────────────────────────────────
    `fetchAdminContent` interroge le portail multi-clients (`ATELIER_ADMIN_URL`).
    Continental dispose en plus de SON propre portail, adossé au projet Supabase
    `tbaizfoircknsznmpcvb`. Ce second canal lit la MÊME base que l'admin, ce qui
    garantit qu'une modification faite dans l'administration se retrouve ici.
 
-   Lecture en `anon` : c'est public par nature, et ce n'est pas un problème —
+   Lecture en `anon` : c'est public par nature, et ce n'est pas un problème -
    les politiques RLS de `supabase/002_rls.sql` et `005_content.sql` n'ouvrent
    que les blocs marqués `active`. Une clé `service_role` ici donnerait au
    serveur le droit de tout lire, y compris les commandes des clients.

@@ -212,7 +212,7 @@ NEXT_PUBLIC_SUPABASE_BUCKET=<nom-du-bucket>`}
             <strong>En hébergement, ces variables doivent exister au moment de la
             construction</strong>, pas seulement au démarrage : Next.js les
             remplace par leur valeur dans le fichier construit. Les ajouter puis
-            redémarrer ne suffit pas — il faut <strong>redéployer</strong> pour
+            redémarrer ne suffit pas · il faut <strong>redéployer</strong> pour
             qu&apos;elles soient prises en compte.
           </p>
         </div>

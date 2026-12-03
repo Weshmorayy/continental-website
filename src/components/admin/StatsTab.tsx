@@ -203,7 +203,7 @@ function TrafficChart({ data, label }: { data: Bucket[]; label: string }) {
               <div
                 key={d.key}
                 className="group flex flex-1 flex-col items-center justify-end gap-[1px]"
-                title={`${d.label} — ${d.pageviews} page(s) vue(s), ${d.visitors} visiteur(s)`}
+                title={`${d.label} · ${d.pageviews} page(s) vue(s), ${d.visitors} visiteur(s)`}
               >
                 <div className="flex h-full w-full items-end justify-center gap-[1px]">
                   <div
@@ -476,7 +476,7 @@ export default function StatsTab() {
     },
     {
       label: 'Pages par visite',
-      value: derived?.pagesPerVisit == null ? '—' : String(derived.pagesPerVisit),
+      value: derived?.pagesPerVisit == null ? '-' : String(derived.pagesPerVisit),
       icon: BarChart3,
     },
     {
@@ -486,7 +486,7 @@ export default function StatsTab() {
     },
     {
       label: 'Taux de rebond',
-      value: derived?.bounceRate == null ? '—' : `${derived.bounceRate} %`,
+      value: derived?.bounceRate == null ? '-' : `${derived.bounceRate} %`,
       icon: Compass,
       hint: 'Part des visiteurs repartis après une seule page.',
     },
@@ -650,7 +650,7 @@ export default function StatsTab() {
                 Le compteur interne prend le relais, mais il ne mesure que des pages vues : ni
                 visiteurs uniques, ni durée, ni appareil, ni pays. Pour activer Umami, suivre{' '}
                 <span className="font-mono text-text-body">deploy/umami/README.md</span>, puis
-                redéployer — les variables publiques sont figées au moment du build.
+                redéployer · les variables publiques sont figées au moment du build.
               </p>
               <p className="mt-1.5 font-mono text-[0.68rem] text-text-muted">Manque : {problem}</p>
             </div>
@@ -719,7 +719,7 @@ export default function StatsTab() {
               )}
             </>
           ) : fallbackTotal > 0 ? (
-            <TrafficChart data={fallbackDaily} label="Pages vues par jour — 30 derniers jours" />
+            <TrafficChart data={fallbackDaily} label="Pages vues par jour · 30 derniers jours" />
           ) : (
             <EmptyState
               icon={<Users className="h-9 w-9" />}
@@ -872,7 +872,7 @@ export default function StatsTab() {
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-sm text-text-muted">Taux de contact</span>
                     <span className="text-sm font-semibold">
-                      {contactRate === null ? '—' : `${contactRate} %`}
+                      {contactRate === null ? '-' : `${contactRate} %`}
                     </span>
                   </div>
                   <p className="mt-1.5 text-[0.68rem] leading-relaxed text-text-muted">

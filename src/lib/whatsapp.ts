@@ -44,7 +44,7 @@ function itemLine(it: { name: string; ref?: string | null; price: number; quanti
   const ref = it.ref ? ` (Réf. ${it.ref})` : ''
   const qty = it.quantity > 1 ? ` × ${it.quantity}` : ''
   const total = fcfa(Number(it.price) * it.quantity)
-  return `• ${it.name}${ref}${qty} — ${total}`
+  return `• ${it.name}${ref}${qty} · ${total}`
 }
 
 /**
@@ -189,7 +189,7 @@ export function buildOrderRecap(o: OrderRecapInput): string {
   lines.push(`• Sous-total : ${fcfa(subtotal)}`)
   lines.push(
     o.shippingZoneName
-      ? `• Livraison — ${o.shippingZoneName} : ${shipping > 0 ? fcfa(shipping) : 'offerte'}`
+      ? `• Livraison · ${o.shippingZoneName} : ${shipping > 0 ? fcfa(shipping) : 'offerte'}`
       : `• Livraison : ${shipping > 0 ? fcfa(shipping) : 'offerte'}`,
   )
   lines.push(`• *Total : ${fcfa(total)}*`)
@@ -239,7 +239,7 @@ export function buildStatusMessage(
     new: `nous avons bien reçu votre commande ${ref}. Un conseiller vous rappelle pour confirmer la livraison.`,
     processing: `votre commande ${ref} est en préparation dans notre entrepôt.`,
     shipped: `votre commande ${ref} est en route${zone}. Le livreur vous appelle avant de passer.`,
-    delivered: `votre commande ${ref} a été livrée. Merci de votre confiance — si tout est en ordre, un mot de votre part nous fait toujours plaisir.`,
+    delivered: `votre commande ${ref} a été livrée. Merci de votre confiance · si tout est en ordre, un mot de votre part nous fait toujours plaisir.`,
     cancelled: `votre commande ${ref} a été annulée. Si c'est une surprise, répondez à ce message : nous la remettons en route.`,
   }
 

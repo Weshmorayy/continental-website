@@ -120,8 +120,8 @@ export default function UsersTab({ notify }: { notify: Notify }) {
               value={draft.role}
               onChange={(e) => setDraft({ ...draft, role: e.target.value })}
             >
-              <option value="editor">Collaborateur — accès limité aux modules accordés</option>
-              <option value="admin">Agence — accès complet, gère les comptes</option>
+              <option value="editor">Collaborateur · accès limité aux modules accordés</option>
+              <option value="admin">Agence · accès complet, gère les comptes</option>
             </Select>
           </Field>
 

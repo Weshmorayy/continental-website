@@ -33,7 +33,7 @@ export default function CartDrawer() {
 
   /* Le tiroir est un `dialog`modal : il doit rendre le focus, répondre à
      Échap, et être refermé au clic extérieur. Sans cela, la touche Tab
-     continue de parcourir les liens DU SITE DERRIÈRE le tiroir — un lecteur
+     continue de parcourir les liens DU SITE DERRIÈRE le tiroir · un lecteur
      d'écran n'annonce plus du tout où l'on se trouve. */
   /*
    * Le verrou de défilement est celui, partagé, de `hooks/useScrollLock`. Il

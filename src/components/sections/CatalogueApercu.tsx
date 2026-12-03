@@ -71,7 +71,7 @@ export default async function CatalogueApercu({ products: allProducts, totalCoun
           </h3>
           <p className="mt-3 text-text-body max-w-xl mx-auto">
             Donnez-nous la surface de la pièce et votre budget, on vous conseille un modèle
-            précis — sans vous faire perdre de temps au téléphone.
+            précis · sans vous faire perdre de temps au téléphone.
           </p>
           <a
             href={waUrl}

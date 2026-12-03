@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 
 export const metadata = generatePageMetadata({
-  title: 'Garantie Fabricant 2 Ans — Continental®',
+  title: 'Garantie Fabricant 2 Ans · Continental®',
   description:
     "Politique de garantie complète Continental® : 24 mois pièces et main-d'œuvre. Procédure SAV, conditions et contact technique Dakar.",
   path: '/garantie',

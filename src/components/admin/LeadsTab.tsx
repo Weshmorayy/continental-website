@@ -124,12 +124,12 @@ export default function LeadsTab({
                       )}
                     </Td>
                     <Td label="Contact" primary>
-                      <p className="font-semibold">{l.name ?? '—'}</p>
-                      <p className="text-xs text-text-muted">{l.phone ?? l.email ?? '—'}</p>
+                      <p className="font-semibold">{l.name ?? '-'}</p>
+                      <p className="text-xs text-text-muted">{l.phone ?? l.email ?? '-'}</p>
                       {l.city && <p className="text-xs text-text-muted">{l.city}</p>}
                     </Td>
                     <Td label="Message" className="max-w-[280px]">
-                      <p className="truncate text-sm">{l.message ?? '—'}</p>
+                      <p className="truncate text-sm">{l.message ?? '-'}</p>
                       {open !== l.id && (
                         <button
                           onClick={() => setOpen(l.id)}

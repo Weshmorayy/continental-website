@@ -109,7 +109,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : 'Prix communiqué sur demande.'
 
   return generatePageMetadata({
-    title: `${product.name} — Réf. ${product.ref}`,
+    title: `${product.name} · Réf. ${product.ref}`,
     description: [
       `${product.name} Continental® (${product.ref}).`,
       points ? `${points}.` : '',
@@ -135,7 +135,10 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
    * donc sa mise en page d'origine, prix et bouton rendus par le serveur.
    */
   const hasVariants = (product.variants?.length ?? 0) > 1
-  const productUrl = `${cfg.url.replace(/\/+$/, '')}/produit/${product.slug}`
+  const baseUrl = cfg.url.replace(/\/+$/, '')
+  const productUrl = `${baseUrl}/produit/${product.slug}`
+  const toAbs = (src: string) => (src.startsWith('http') ? src : `${baseUrl}${src.startsWith('/') ? '' : '/'}${src}`)
+  const absImages = (product.images?.length ? product.images : (product.image ? [product.image] : [])).map(toAbs)
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -143,7 +146,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
     name: product.name,
     sku: product.ref,
     description: product.description || product.shortDesc || `${product.name} Continental®`,
-    image: product.images?.length ? product.images : (product.image ? [product.image] : []),
+    image: absImages,
     brand: { '@type': 'Brand', name: 'Continental®' },
     ...(product.price > 0
       ? {
@@ -240,7 +243,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
 
                 {hasVariants ? (
                   /* Fiche déclinée : le choix du modèle, son prix et l'ajout au
-                     panier sont portés par le MÊME composant client — sinon le
+                     panier sont portés par le MÊME composant client · sinon le
                      prix affiché et la ligne commandée peuvent diverger. */
                   <VariantPicker
                     slug={product.slug}
@@ -287,14 +290,14 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
                   <ShieldCheck size={20} strokeWidth={1.5} className="text-accent flex-shrink-0" />
                   <span>
                     <strong className="text-text-primary font-semibold">Garantie 2 ans</strong>{' '}
-                    — pièces et main-d&apos;œuvre incluses
+                    · pièces et main-d&apos;œuvre incluses
                   </span>
                 </p>
 
                 <div className="mt-9 flex flex-col gap-3">
                   {/* Le panier est la seule action de commande.
                       Un bouton « Commander via WhatsApp » se tenait ici : il
-                      ouvrait la discussion sans rien enregistrer — pas de
+                      ouvrait la discussion sans rien enregistrer · pas de
                       référence, pas de zone de livraison, pas de ligne dans
                       l'administration. Le vendeur recevait un message qu'il
                       devait ressaisir à la main, et une commande passée quand
@@ -328,7 +331,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
 
                 <p className="mt-5 flex items-center gap-2.5 text-xs text-text-muted">
                   <span className="w-2 h-2 rounded-full bg-[#1FA855]" aria-hidden="true" />
-                  En stock — livraison 24 à 48 h à Dakar
+                  En stock · livraison 24 à 48 h à Dakar
                 </p>
               </div>
             </div>

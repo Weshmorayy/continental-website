@@ -129,7 +129,7 @@ export default function ProductCard({ product, size = 'default' }: ProductCardPr
                 comprimaient jusqu'à l'illisible.
                 Surtout, le raccourci WhatsApp court-circuitait le formulaire :
                 la commande n'existait nulle part, ni référence, ni adresse, ni
-                zone de livraison — donc rien dans l'administration. Le panier,
+                zone de livraison · donc rien dans l'administration. Le panier,
                 lui, demande ces informations puis enregistre la commande, que
                 le client conclue sur WhatsApp ou non. */}
             <AddToCart

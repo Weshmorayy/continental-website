@@ -104,7 +104,7 @@ export function getPromoCountdownLabel(
   const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24))
 
   if (daysLeft <= 0) {
-    return hoursLeft <= 1 ? "Dernière heure — fin ce soir à minuit" : `Dernier jour — encore ${hoursLeft} h`
+    return hoursLeft <= 1 ? "Dernière heure · fin ce soir à minuit" : `Dernier jour · encore ${hoursLeft} h`
   }
   if (daysLeft === 1) return "Plus que 1 jour"
   return `Encore ${daysLeft} jours`

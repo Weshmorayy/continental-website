@@ -124,7 +124,7 @@ export default function SlotPicker({ slug, badges, productName, onToggle, busy }
 
                   <span className="mt-0.5 block text-[0.68rem] leading-relaxed text-text-muted">
                     {isMine
-                      ? `Occupée par ce produit — étiquette « ${held?.label ?? label} ».`
+                      ? `Occupée par ce produit · étiquette « ${held?.label ?? label} ».`
                       : hint}
                   </span>
 

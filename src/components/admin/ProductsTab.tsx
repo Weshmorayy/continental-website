@@ -189,7 +189,7 @@ function VariantsEditor({
                 <TextInput
                   value={v.label}
                   onChange={(e) => update(i, { label: e.target.value })}
-                  placeholder={showPower ? '1,5 cv — 12000 BTU' : '55 pouces'}
+                  placeholder={showPower ? '1,5 cv · 12000 BTU' : '55 pouces'}
                   aria-label={`Libellé du modèle ${i + 1}`}
                 />
                 {/* La référence du modèle : sur une fiche déclinée par taille,
@@ -600,7 +600,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
             {/* Le compteur est la partie qui manquait : il dit d'un coup d'œil
                 combien de fiches sont hors ligne, et donc si basculer ce filtre
                 peut changer quelque chose. À zéro, la liste est forcément
-                identique — ce n'est pas une panne. */}
+                identique · ce n'est pas une panne. */}
             <Toggle
               checked={showHidden}
               onChange={setShowHidden}
@@ -634,7 +634,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
       {/* ── édition en masse ─────────────────────────────────────────────
           La barre n'apparaît qu'une fois une fiche cochée : elle porte le
           compte, les commandes groupées et l'avancement. Tant que la sélection
-          est vide, rien ne s'ajoute au-dessus du catalogue — une rangée de
+          est vide, rien ne s'ajoute au-dessus du catalogue · une rangée de
           boutons inactifs n'apprendrait rien.
 
           Chaque commande écrit UNE colonne sur les fiches cochées. Les plus
@@ -715,7 +715,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
         <Modal
           size="xl"
           labelledBy="produit-titre"
-          title={editing.id ? `Modifier — ${editing.name || 'sans nom'}` : 'Nouveau produit'}
+          title={editing.id ? `Modifier · ${editing.name || 'sans nom'}` : 'Nouveau produit'}
           subtitle={
             editing.id
               ? `Adresse de la fiche : /produit/${editing.slug}`
@@ -804,7 +804,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
                       setEditing({ ...editing, category_id: e.target.value || null })
                     }
                   >
-                    <option value="">— Aucune —</option>
+                    <option value="">- Aucune -</option>
                     {categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </Select>
                 </Field>
@@ -965,7 +965,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
                 ? 'Aucun produit ne correspond à ces filtres.'
                 : showHidden
                   /* Filtre « masqués » allumé et liste vide : c'est une
-                     information, pas une absence de contenu — tout est en
+                     information, pas une absence de contenu · tout est en
                      ligne, rien n'a été retiré. */
                   ? 'Aucune fiche n’est masquée : tout le catalogue est en ligne.'
                   : 'Créez un premier produit pour remplir le catalogue.'
@@ -1024,7 +1024,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
                         </div>
                       </div>
                     </Td>
-                    <Td label="Catégorie" className="text-text-muted">{p.category?.label ?? '—'}</Td>
+                    <Td label="Catégorie" className="text-text-muted">{p.category?.label ?? '-'}</Td>
                     <Td label="Prix" className="font-semibold">{formatFcfa(p.price)}</Td>
                     <Td label="État">
                       <div className="flex flex-wrap gap-1.5">
@@ -1095,7 +1095,7 @@ export default function ProductsTab({ notify }: { notify: Notify }) {
                   {(p.variants?.length ?? 0) > 1 && <Pill>{p.variants?.length} modèles</Pill>}
                 </div>
                 <h4 className="font-heading text-base font-bold leading-tight">{p.name}</h4>
-                <p className="text-xs text-text-muted">{p.ref_ ?? '—'}</p>
+                <p className="text-xs text-text-muted">{p.ref_ ?? '-'}</p>
                 <p className="mt-1 font-heading text-lg font-bold">{formatFcfa(p.price)}</p>
 
                 <div className="mt-auto flex gap-2 border-t border-border pt-3">

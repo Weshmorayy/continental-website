@@ -444,7 +444,7 @@ export default function OrdersTab({ notify }: { notify: Notify }) {
             title={emptyBecauseOfTab ? 'Rien à traiter' : 'Aucune commande ne correspond'}
             hint={
               emptyBecauseOfTab
-                ? 'Les commandes livrées et annulées sont rangées dans leurs onglets — c’est voulu : le travail en cours reste seul à l’écran.'
+                ? 'Les commandes livrées et annulées sont rangées dans leurs onglets · c’est voulu : le travail en cours reste seul à l’écran.'
                 : 'Modifiez la recherche ou les filtres.'
             }
           />
@@ -477,7 +477,7 @@ export default function OrdersTab({ notify }: { notify: Notify }) {
           size="md"
           labelledBy="note-titre"
           title="Note sur cette commande"
-          subtitle={`${noteFor.ref_command} — ${noteFor.customer_name}`}
+          subtitle={`${noteFor.ref_command} · ${noteFor.customer_name}`}
           onClose={() => setNoteFor(null)}
           footer={
             <div className="flex justify-end gap-2">
@@ -501,7 +501,7 @@ export default function OrdersTab({ notify }: { notify: Notify }) {
         >
           <Field
             label="Note"
-            hint="Visible dans l'administration seulement — jamais sur le site."
+            hint="Visible dans l'administration seulement · jamais sur le site."
           >
             <TextArea
               rows={4}
@@ -646,7 +646,7 @@ function OrderCard({
             </div>
             <div className="flex justify-between sm:justify-end sm:gap-3">
               <dt className="text-text-muted">
-                Livraison{order.shipping_zone_name ? ` — ${order.shipping_zone_name}` : ''}
+                Livraison{order.shipping_zone_name ? ` · ${order.shipping_zone_name}` : ''}
               </dt>
               <dd>{Number(order.shipping_cost) > 0 ? formatFcfa(order.shipping_cost) : 'Offerte'}</dd>
             </div>
@@ -752,7 +752,7 @@ function OrderCard({
 
           {/* Le règlement n'est plus modifiable ici : le client paie en
               espèces ou par Wave à la livraison, et le vendeur n'a rien à
-              trancher entre « en attente » et « payée » — la pastille de la
+              trancher entre « en attente » et « payée » · la pastille de la
               fiche suffit à lire où on en est. Deux menus côte à côte
               invitaient surtout à changer le mauvais. */}
         </div>
@@ -824,7 +824,7 @@ function OrderCard({
           size="md"
           labelledBy="apercu-article"
           title="Article commandé"
-          subtitle={`${order.ref_command} — ${order.customer_name}`}
+          subtitle={`${order.ref_command} · ${order.customer_name}`}
           onClose={() => setPreview(null)}
           footer={
             <div className="flex justify-end">

@@ -39,15 +39,15 @@ type Notify = (t: { message: string; tone: 'ok' | 'error' }) => void
 
 /** Sections du site, dans l'ordre où le visiteur les rencontre. */
 const SECTIONS: { slot: string; label: string; blurb: string }[] = [
-  { slot: 'hero', label: 'Accueil — héros', blurb: 'Le grand titre et l’image de très haut de page.' },
-  { slot: 'gammes', label: 'Accueil — nos gammes', blurb: 'Les cartes de gammes (ventilation, climatisation, télévision) et leurs visuels.' },
-  { slot: 'engagements', label: 'Accueil — engagements', blurb: 'Les quatre arguments numérotés.' },
-  { slot: 'bestseller', label: 'Accueil — plus vendu', blurb: 'La mise en avant du produit le plus demandé.' },
-  { slot: 'livraison', label: 'Accueil — livraison & paiement', blurb: 'Titres de la section, zones et facture proforma.' },
-  { slot: 'catalogue-apercu', label: 'Accueil — aperçu catalogue', blurb: 'Le bandeau qui mène au catalogue.' },
-  { slot: 'a-propos', label: 'Page — À propos', blurb: 'Toute la page : titre, repères, mission, valeurs, appel final.' },
-  { slot: 'garantie', label: 'Page — Garantie & SAV', blurb: 'Durée de garantie, couverture, exclusions et étapes du dossier SAV.' },
-  { slot: 'contact', label: 'Page — Contact', blurb: 'Coordonnées affichées, formulaire et questions fréquentes.' },
+  { slot: 'hero', label: 'Accueil · héros', blurb: 'Le grand titre et l’image de très haut de page.' },
+  { slot: 'gammes', label: 'Accueil · nos gammes', blurb: 'Les cartes de gammes (ventilation, climatisation, télévision) et leurs visuels.' },
+  { slot: 'engagements', label: 'Accueil · engagements', blurb: 'Les quatre arguments numérotés.' },
+  { slot: 'bestseller', label: 'Accueil · plus vendu', blurb: 'La mise en avant du produit le plus demandé.' },
+  { slot: 'livraison', label: 'Accueil · livraison & paiement', blurb: 'Titres de la section, zones et facture proforma.' },
+  { slot: 'catalogue-apercu', label: 'Accueil · aperçu catalogue', blurb: 'Le bandeau qui mène au catalogue.' },
+  { slot: 'a-propos', label: 'Page · À propos', blurb: 'Toute la page : titre, repères, mission, valeurs, appel final.' },
+  { slot: 'garantie', label: 'Page · Garantie & SAV', blurb: 'Durée de garantie, couverture, exclusions et étapes du dossier SAV.' },
+  { slot: 'contact', label: 'Page · Contact', blurb: 'Coordonnées affichées, formulaire et questions fréquentes.' },
 ]
 
 /** Champs TEXTuels modifiables. Volontairement restreint : `data`,
@@ -178,7 +178,7 @@ function BlockEditor({
       size="lg"
       labelledBy="bloc-titre"
       title={block.key}
-      subtitle={`Emplacement « ${block.key} » — ${block.active ? 'visible' : 'masqué'}`}
+      subtitle={`Emplacement « ${block.key} » · ${block.active ? 'visible' : 'masqué'}`}
       onClose={onClose}
       tabs={<Tabs tabs={tabs} active={tab} onChange={(id) => setTab(id as TabId)} />}
       footer={
@@ -204,7 +204,7 @@ function BlockEditor({
             >
               <div className="flex flex-wrap gap-2">
                 {gammeSlugs.length === 0 ? (
-                  <Pill>Aucune — cette carte n’apparaît pas sur l’accueil</Pill>
+                  <Pill>Aucune · cette carte n’apparaît pas sur l’accueil</Pill>
                 ) : (
                   gammeSlugs.map((s) => (
                     <Pill key={s}>{labelOf(s)}</Pill>

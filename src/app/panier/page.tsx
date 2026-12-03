@@ -9,6 +9,7 @@ export const metadata: Metadata = generatePageMetadata({
   description:
     'Vérifiez les articles de votre panier, choisissez votre zone de livraison et validez votre commande Continental®.',
   path: '/panier',
+  noIndex: true,
 })
 
 /**

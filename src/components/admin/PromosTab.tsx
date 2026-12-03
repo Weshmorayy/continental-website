@@ -157,25 +157,25 @@ export default function PromosTab({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <ImagePicker
-              label="Bannière Accueil — Desktop (1920×600)"
+              label="Bannière Accueil · Desktop (1920×600)"
               value={draft.bannerDesktopHome}
               onChange={(next) => setField('bannerDesktopHome', next ?? '')}
               folder="promo"
             />
             <ImagePicker
-              label="Bannière Accueil — Mobile (1080×1350)"
+              label="Bannière Accueil · Mobile (1080×1350)"
               value={draft.bannerMobileHome}
               onChange={(next) => setField('bannerMobileHome', next ?? '')}
               folder="promo"
             />
             <ImagePicker
-              label="Bannière Catalogue — Desktop (1920×600)"
+              label="Bannière Catalogue · Desktop (1920×600)"
               value={draft.bannerDesktopCatalog}
               onChange={(next) => setField('bannerDesktopCatalog', next ?? '')}
               folder="promo"
             />
             <ImagePicker
-              label="Bannière Catalogue — Mobile (1080×1350)"
+              label="Bannière Catalogue · Mobile (1080×1350)"
               value={draft.bannerMobileCatalog}
               onChange={(next) => setField('bannerMobileCatalog', next ?? '')}
               folder="promo"

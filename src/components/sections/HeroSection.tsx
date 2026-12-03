@@ -116,7 +116,7 @@ export default async function HeroSection() {
             {featured && (
               <p className="mt-6 text-sm text-text-muted">
                 <span className="font-medium text-text-primary">{featured.name}</span>
-                {featured.ref && <span> — Réf. {featured.ref}</span>}
+                {featured.ref && <span> · Réf. {featured.ref}</span>}
                 {featured.price > 0 && (
                   <PromoPrice
                     price={featured.price}

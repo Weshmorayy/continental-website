@@ -318,7 +318,7 @@ export default function CartPageClient() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-text-muted">Livraison</dt>
-                <dd>{shippingOffered ? 'Offerte' : zone ? fcfa(shipping) : '—'}</dd>
+                <dd>{shippingOffered ? 'Offerte' : zone ? fcfa(shipping) : '-'}</dd>
               </div>
               <div className="hairline flex items-baseline justify-between pt-3">
                 <dt className="font-semibold">Total</dt>
@@ -333,7 +333,7 @@ export default function CartPageClient() {
                 Un visiteur ne le voit jamais : il est hors écran, sans
                 étiquette lisible, hors du parcours au clavier, et les
                 gestionnaires de mots de passe l'ignorent. Un robot qui remplit
-                tous les champs le remplit aussi — `create_order` refuse alors
+                tous les champs le remplit aussi · `create_order` refuse alors
                 la commande avant d'écrire quoi que ce soit. C'est ce qui
                 remplace le contrôle que le navigateur ne peut plus faire :
                 personne ne peut plus inventer une commande en écrivant
@@ -378,7 +378,7 @@ export default function CartPageClient() {
                   <option value="">Choisir une zone…</option>
                   {zones.map((z) => (
                     <option key={z.id} value={z.id}>
-                      {z.name} — {shippingOffered || Number(z.price) <= 0 ? `Offerte · ${z.delay}` : `${fcfa(Number(z.price))} · ${z.delay}`}
+                      {z.name} · {shippingOffered || Number(z.price) <= 0 ? `Offerte · ${z.delay}` : `${fcfa(Number(z.price))} · ${z.delay}`}
                     </option>
                   ))}
                 </select>
@@ -420,7 +420,7 @@ export default function CartPageClient() {
             {/*
               Deuxième voie, même enregistrement.
 
-              Ce bouton ÉCRIT la commande avant d'ouvrir WhatsApp — il ne
+              Ce bouton ÉCRIT la commande avant d'ouvrir WhatsApp · il ne
               l'ouvre que si l'écriture a réussi. Un lien direct, comme
               avant, laissait la commande hors de l'administration : le
               vendeur devait la ressaisir à la main, et rien ne garantissait

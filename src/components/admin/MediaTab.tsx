@@ -83,7 +83,7 @@ export default function MediaTab({ notify }: { notify: Notify }) {
           />
           <p className="flex-1 text-xs text-text-muted">
             Les images sont déposées dans le dossier indiqué. Format accepté :
-            JPEG, PNG, WebP, AVIF — {MAX_MB} Mo maximum.
+            JPEG, PNG, WebP, AVIF · {MAX_MB} Mo maximum.
           </p>
           <input
             ref={fileRef}

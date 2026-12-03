@@ -27,7 +27,7 @@ import {
 export async function generateMetadata() {
   const cfg = await getSiteSettings()
   return generatePageMetadata({
-    title: 'Contact & Commandes — Continental®',
+    title: 'Contact & Commandes · Continental®',
     description: `Contactez Continental® Dakar : commandes WhatsApp, conseil produit, SAV et livraison. Service commercial ${cfg.hours.weekdays}, ${cfg.hours.saturday}.`,
     path: '/contact',
   })
@@ -90,7 +90,7 @@ export default async function ContactPage() {
     (by.get(key)?.[field] as string | null) ?? fb
 
   const channelData = [
-    { key: 'channel-whatsapp', fbTitle: 'WhatsApp — Commandes & Conseil',
+    { key: 'channel-whatsapp', fbTitle: 'WhatsApp · Commandes & Conseil',
       fbBody: 'Commandes et conseil · horaires du service commercial',
       fbMeta: 'Canal principal', fbCta: 'Ouvrir WhatsApp', fbIcon: 'MessageCircle' },
     { key: 'channel-phone', fbTitle: 'Urgence & devis',
@@ -129,7 +129,7 @@ export default async function ContactPage() {
             </h1>
 
             <p className="mt-7 mx-auto max-w-2xl text-base sm:text-lg text-text-body leading-relaxed">
-              {T('hero', 'body', "Conseil d'achat, devis, livraison ou SAV — notre équipe commerciale basée à Dakar répond rapidement et sans intermédiaire.")}
+              {T('hero', 'body', "Conseil d'achat, devis, livraison ou SAV · notre équipe commerciale basée à Dakar répond rapidement et sans intermédiaire.")}
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
@@ -172,7 +172,7 @@ export default async function ContactPage() {
                       Canal principal
                     </p>
                     <h2 className="display-sm mt-2 text-2xl sm:text-3xl text-text-primary">
-                      WhatsApp — Question &amp; Conseil
+                      WhatsApp · Question &amp; Conseil
                     </h2>
                     <p className="mt-2 text-sm text-text-body">
                       Conseil et suivi de commande · {cfg.hours.weekdays} ·{' '}
@@ -406,7 +406,7 @@ export default async function ContactPage() {
                       <Clock size={17} className="text-accent mt-0.5 flex-shrink-0" />
                       <p className="text-sm text-text-body">
                         <strong className="text-text-primary font-semibold block">
-                          {cfg.hours.weekdays} — {cfg.hours.saturday}
+                          {cfg.hours.weekdays} · {cfg.hours.saturday}
                         </strong>
                         Jours fériés : WhatsApp uniquement.
                       </p>
