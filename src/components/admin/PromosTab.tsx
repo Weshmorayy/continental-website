@@ -134,7 +134,7 @@ export default function PromosTab({
             <TextInput
               value={draft.ribbonText}
               onChange={(e) => setField('ribbonText', e.target.value)}
-              placeholder="Offre de décembre : -15 % sur tout le catalogue du 2 au 15 décembre"
+              placeholder="Offre de décembre : -15 % sur tout le catalogue du 2 au 31 décembre"
             />
           </Field>
         </div>

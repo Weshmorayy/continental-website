@@ -223,7 +223,7 @@ export default function CartDrawer() {
             <div className="hairline px-5 py-5">
               {promoActive && (
                 <p className="mb-3 rounded-lg bg-bg-secondary px-3 py-2 text-xs font-medium text-text-primary">
-                  Offre de décembre : -15 % appliqué automatiquement jusqu&apos;au 15 décembre.
+                  Offre de décembre : -15 % appliqué automatiquement jusqu&apos;au 31 décembre.
                 </p>
               )}
               <div className="flex items-baseline justify-between">

@@ -1,7 +1,7 @@
 /**
  * Offre promotionnelle auto-expirante, ruban et bannières.
  *
- * Par défaut : -15 % sur tout le catalogue, du 2 au 15 décembre 2026 (UTC+0, heure de Dakar).
+ * Par défaut : -15 % sur tout le catalogue, du 2 au 31 décembre 2026 (UTC+0, heure de Dakar).
  * Configurable depuis /admin -> Promotions (site_settings.promo).
  */
 
@@ -26,9 +26,9 @@ export const DEFAULT_PROMO_CONFIG: PromoConfig = {
   label: 'Offre de décembre',
   discountPercent: 15,
   startsAt: '2026-12-02T00:00:00Z',
-  endsAt: '2026-12-15T23:59:59Z',
+  endsAt: '2026-12-31T23:59:59Z',
   showRibbon: true,
-  ribbonText: 'Offre de décembre : -15 % sur tout le catalogue du 2 au 15 décembre',
+  ribbonText: 'Offre de décembre : -15 % sur tout le catalogue du 2 au 31 décembre',
   showBanners: true,
   linkBannersToCampaign: true,
   bannerDesktopHome: '/images/promos/decembre-15-desktop.png',

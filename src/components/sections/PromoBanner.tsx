@@ -41,7 +41,7 @@ export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: 
           <div className="relative hidden md:block w-full aspect-[16/5]">
             <Image
               src={desktopSrc}
-              alt="Offre de décembre Continental : -15 % sur tous nos produits du 2 au 15 décembre"
+              alt="Offre de décembre Continental : -15 % sur tous nos produits du 2 au 31 décembre"
               fill
               sizes="(max-width: 1280px) 95vw, 1240px"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.01]"
@@ -53,7 +53,7 @@ export default function PromoBanner({ variant = 'photo', href = '/catalogue' }: 
           <div className="relative md:hidden w-full aspect-[4/5]">
             <Image
               src={mobileSrc}
-              alt="Offre de décembre Continental : -15 % sur tous nos produits du 2 au 15 décembre"
+              alt="Offre de décembre Continental : -15 % sur tous nos produits du 2 au 31 décembre"
               fill
               sizes="100vw"
               className="object-cover"
