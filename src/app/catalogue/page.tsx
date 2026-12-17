@@ -19,6 +19,21 @@ export default async function CataloguePage() {
     getSiteCategories(),
   ])
 
+  const baseUrl = 'https://continentalsn.com'
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Catalogue Continental® Dakar',
+    numberOfItems: products.length,
+    itemListElement: products.slice(0, 12).map((p, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: `${baseUrl}/produit/${p.slug}`,
+      name: p.name,
+      image: p.image?.startsWith('http') ? p.image : `${baseUrl}${p.image}`,
+    })),
+  }
+
   // Le filtre « all » est une entrée d'interface, pas une catégorie produit.
   const categories = [
     { id: 'all', label: 'Tous les produits' },
@@ -28,6 +43,10 @@ export default async function CataloguePage() {
   ]
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
+      />
       <Header />
       <main>
         {/* Ouverture centrée sur gris clair — structure samsung.com */}
