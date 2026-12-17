@@ -25,7 +25,7 @@ export const UMAMI_WEBSITE_ID = (process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '1e
 /** `true` seulement si les deux variables publiques sont renseignées. */
 export const isAnalyticsEnabled = Boolean(UMAMI_URL && UMAMI_WEBSITE_ID)
 
-export const UMAMI_SCRIPT_SRC = isAnalyticsEnabled ? `${UMAMI_URL}/recorder.js` : ''
+export const UMAMI_SCRIPT_SRC = isAnalyticsEnabled ? `${UMAMI_URL}/script.js` : ''
 
 /**
  * Nom de la fonction de filtrage, telle que `data-before-send` l'attend.
